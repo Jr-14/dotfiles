@@ -1,9 +1,13 @@
 return {
   {
     'nvim-telescope/telescope.nvim',
-    version = '*',
+    branch = 'master', -- v0.2.2 still uses vim.F.if_nil.
     dependencies = {
-      'nvim-lua/plenary.nvim',
+      {
+        'nvim-lua/plenary.nvim',
+        -- Upstream PR #685 uses vim.nonnil on Neovim 0.13.
+        commit = 'eded66082f641f42cad18734c29be6a039fd8cc3',
+      },
       {
         'nvim-telescope/telescope-fzf-native.nvim',
         build = 'make',
